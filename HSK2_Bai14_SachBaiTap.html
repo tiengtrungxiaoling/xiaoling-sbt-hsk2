@@ -77,7 +77,22 @@ body.present{zoom:1.3}
  body:not(.printkey) .q{background:#fff!important}body:not(.printkey) .opt,body:not(.printkey) .chip{background:#fff!important;border-color:#bbb!important;box-shadow:none!important;font-weight:400!important}
  .novi2 .vi{display:none}.print-name{display:block}
 }
+
+/* ===== Danh sách bài (cột trái) ===== */
+#lnav{position:fixed;top:0;left:0;bottom:0;width:230px;background:#fff;border-right:2px solid var(--c2);overflow-y:auto;z-index:60;padding:12px 10px;box-shadow:var(--sh)}
+#lnav h3{margin:2px 4px 8px;color:var(--rd);font-size:1rem}
+#lnav a{display:flex;flex-direction:column;gap:0;padding:7px 10px;margin:3px 0;border-radius:10px;text-decoration:none;color:var(--ink);border:2px solid transparent;line-height:1.3}
+#lnav a b{color:var(--rd);font-size:.8rem;font-family:'Baloo 2',sans-serif}
+#lnav a .hz{font-size:1.02rem;font-weight:700}#lnav a small{color:var(--gray);font-size:.74rem}
+#lnav a:hover{background:var(--c2)}#lnav a.on{background:var(--rd);color:#fff;pointer-events:none}#lnav a.on b,#lnav a.on small{color:#fff}
+#lnav a.home{background:var(--c2);margin-bottom:8px;font-weight:700;color:var(--rd);flex-direction:row;gap:6px}
+#lnav-btn{display:none;position:fixed;left:10px;bottom:14px;z-index:70;border:0;border-radius:999px;padding:10px 16px;background:var(--rd);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+#lnav-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55}
+@media(min-width:1100px){body{padding-left:230px}}
+@media(max-width:1099px){#lnav{transform:translateX(-105%);transition:transform .2s}body.navopen #lnav{transform:none}body.navopen #lnav-bg{display:block}#lnav-btn{display:block}}
+@media print{#lnav,#lnav-btn,#lnav-bg{display:none!important}body{padding-left:0!important}}
 </style></head><body>
+<nav id="lnav"></nav><div id="lnav-bg" onclick="document.body.classList.remove('navopen')"></div><button id="lnav-btn" onclick="document.body.classList.add('navopen')">📚 Danh sách bài</button>
 <div class="gate" id="gate"><div class="card">
  <h2>🐼 Tiếng Trung Xiao Ling</h2><div class="sub">HSK 2 · Bài 14: 你看过那个电影吗</div>
  <label>Họ và tên *<input id="g-name" autocomplete="name"></label>
@@ -441,4 +456,11 @@ document.querySelector('.tab[data-p="gram"]').addEventListener("click",()=>{if(!
 const fitPin=()=>document.documentElement.style.setProperty("--th",document.querySelector(".tabs").offsetHeight+"px");
 addEventListener("resize",fitPin);fitPin();
 renderEx();setAudio(el("p-text"));setAudio(el("p-gram"));showWho();
+
+/* danh sách bài */
+(function(){const LES=[[1, "九月去北京旅游最好", "Tháng 9 đi Bắc Kinh du lịch là đẹp nhất"], [2, "我每天六点起床", "Tôi 6 giờ dậy mỗi ngày"], [3, "左边那个红色的是我的", "Cái màu đỏ bên trái là của tôi"], [4, "这个工作是他帮我介绍的", "Công việc này là anh ấy giúp tôi giới thiệu"], [5, "就买这件吧", "Mua chiếc này đi"], [6, "你怎么不吃了", "Sao bạn không ăn nữa?"], [7, "你家离公司远吗", "Nhà bạn cách công ty có xa không?"], [8, "让我想想再告诉你", "Để mình nghĩ một chút rồi nói với bạn sau"], [9, "题太多，我没做完", "Nhiều câu quá, mình chưa làm xong"], [10, "别找了，手机在桌子上呢", "Đừng tìm nữa, điện thoại ở trên bàn đấy"], [11, "他比我大三岁", "Anh ấy lớn hơn tôi ba tuổi"], [12, "你穿得太少了", "Bạn mặc ít quá"], [13, "门开着呢", "Cửa đang mở đấy"], [14, "你看过那个电影吗", "Bạn đã xem bộ phim đó chưa?"], [15, "新年就要到了", "Năm mới sắp đến rồi"]];const online="https://xiaoling-sbt-hsk2.netlify.app/";const base=location.protocol==="file:"?online:"";
+const f=n=>`HSK2_Bai${String(n).padStart(2,"0")}_SachBaiTap.html`;
+el("lnav").innerHTML=`<h3>📚 Chọn bài học</h3><a class="home" href="${base}index.html">🏠 Tất cả các bài</a>`+LES.map(l=>`<a href="${base+f(l[0])}" class="${l[0]===LESSON.no?"on":""}"><b>第${l[0]}课</b><span class="hz">${l[1]}</span><small>${l[2]}</small></a>`).join("");
+const cur=document.querySelector("#lnav a.on");if(cur)cur.scrollIntoView({block:"center"});
+})();
 </script></body></html>
